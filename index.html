@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Match — Deluxe</title>
+  <meta name="theme-color" content="#0a0d1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script> if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.serviceWorker.register('service-worker.js')); } </script>
+</head>
+<body class="theme-blue">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div id="transition" aria-hidden="true"></div>
+
+  <div id="app" class="container">
+    <header class="header-pro">
+      <div class="brand-row">
+        <img src="icons/logo.png" alt="Logo" class="logo-img">
+        <div>
+          <h1 class="brand">Color Match — Deluxe</h1>
+          <p class="tagline">مستويات + كوينز + إنجازات + ماسكوت</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="coins">🪙 <b id="coins">0</b></div>
+        <button id="btnInstall" class="btn subtle" hidden>تثبيت</button>
+        <button id="btnMute" class="btn subtle">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- MENU -->
+      <section id="menu" class="panel card glass">
+        <div class="hero-row">
+          <div class="badges">
+            <span class="badge">🎮 Levels</span>
+            <span class="badge">🪙 Coins</span>
+            <span class="badge">🏆 Achievements</span>
+            <span class="badge">🤖 Mascots</span>
+          </div>
+          <h2 class="hero-title">جاهز لتحدّي الألوان؟</h2>
+          <p class="muted">طابق اسم اللون مع لونه الحقيقي قبل نهاية الوقت.</p>
+        </div>
+
+        <div class="grid2 settings">
+          <div class="card soft glass">
+            <h3>الإعدادات</h3>
+            <div class="row field"><label for="duration">المدّة</label>
+              <select id="duration" class="select"><option value="30">30</option><option value="45">45</option><option value="60" selected>60</option></select></div>
+            <div class="row field"><label for="difficulty">الصعوبة</label>
+              <select id="difficulty" class="select"><option value="easy">سهل</option><option value="normal" selected>عادي</option><option value="hard">صعب</option></select></div>
+            <div class="row field"><label for="theme">الثيم</label>
+              <select id="theme" class="select"><option value="blue" selected>أزرق</option><option value="purple">بنفسجي</option><option value="teal">فيروزي</option></select></div>
+            <div class="row field"><label for="voice">اللغة (النطق)</label>
+              <select id="voice" class="select"><option value="en" selected>English</option><option value="ar">العربية</option></select></div>
+            <div class="row field"><label for="mascot">الماسكوت</label>
+              <select id="mascot" class="select"><option value="bunny" selected>أرنوب</option><option value="bear">دبدوب</option><option value="robot">روبوت</option></select></div>
+          </div>
+
+          <div class="card soft glass">
+            <h3>الصوتيات</h3>
+            <div class="row field"><label>موسيقى المينيو</label><button id="btnMusic" class="btn">▶️ تشغيل</button></div>
+            <small class="muted">بدّل الملفات داخل <b>/audio</b> للحفاظ على نفس الأسماء.</small>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button id="btnStart" class="btn big primary pulse">🚀 ابدأ اللعب</button>
+          <button id="btnAchievements" class="btn">🏆 الإنجازات</button>
+          <button id="btnShop" class="btn">🛍️ المتجر</button>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="game" class="hidden">
+        <div class="hud">
+          <div>المستوى: <b id="level">1</b></div>
+          <div>الوقت: <b id="time">0</b>s</div>
+          <div>النقاط: <b id="score">0</b></div>
+          <div>أفضل نتيجة: <b id="best">0</b></div>
+          <div>سلسلة: <b id="streak">0</b></div>
+        </div>
+
+        <div class="card playcard glass">
+          <img id="mascotImg" class="mascot" src="mascots/bunny.png" alt="Mascot">
+          <div id="promptWord" class="gradient-text">BLUE</div>
+          <div id="colorBox"></div>
+          <div class="actions">
+            <button id="btnNo" class="btn pill">❌ غير مطابق</button>
+            <button id="btnYes" class="btn pill primary">✅ مطابق</button>
+          </div>
+        </div>
+
+        <div class="row center">
+          <button id="btnPause" class="btn">⏸️ إيقاف مؤقت</button>
+          <button id="btnMenu" class="btn">🏠 القائمة</button>
+          <button id="btnRestart" class="btn primary">🔁 إعادة</button>
+        </div>
+      </section>
+    </main>
+
+    <footer><small class="muted">Deluxe — Levels • Coins • Achievements • Mascots</small></footer>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card card">
+      <div id="modalTitle" class="modal-title">🎉 مبروك!</div>
+      <div id="modalBody" class="modal-body">تحقق إنجاز جديد.</div>
+      <div class="row center"><button id="btnCloseModal" class="btn primary">حسناً</button></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
